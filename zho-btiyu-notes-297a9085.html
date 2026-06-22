@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>B体育 · 信息卡片 · 深度索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f2f4f8;
+            color: #1e1f26;
+            line-height: 1.7;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(145deg, #0b0d17 0%, #1a1f2f 100%);
+            color: #e7e9f0;
+            padding: 4.5rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #f2f4f8;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            opacity: 0.25;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            color: #f0f3fc;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #b6bed8;
+            max-width: 640px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .hero .sub span {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #cbd3ed;
+        }
+
+        /* 主内容容器 (卡片区域) */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem 2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 20, 40, 0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(210, 215, 230, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #181c2a;
+            letter-spacing: -0.01em;
+            border-left: 4px solid #3b7bff;
+            padding-left: 0.75rem;
+        }
+
+        .card p {
+            color: #2e3344;
+            font-size: 0.98rem;
+            margin-top: 0.3rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #eef1f9;
+            padding: 0.15rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #1f2a4a;
+            margin-right: 0.3rem;
+            margin-top: 0.6rem;
+        }
+
+        /* 自然链接段落 - 嵌入卡片或者单独区块 */
+        .link-block {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 2rem 2.2rem;
+            margin: 2rem 0 1.2rem;
+            border: 1px solid rgba(210, 215, 230, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .link-block p {
+            font-size: 1.02rem;
+            margin-bottom: 0.6rem;
+            color: #1e2231;
+        }
+
+        .link-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 强调色链接：所有 a 标签 */
+        a {
+            color: #1f5eff;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        a:hover {
+            color: #003ad6;
+            border-bottom-color: #003ad6;
+        }
+
+        /* 适用于卡片内的链接也统一风格 */
+        .card a {
+            font-weight: 500;
+        }
+
+        /* 小字号辅助 */
+        .meta-note {
+            color: #67748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #e7eaf0;
+            padding-top: 1rem;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .meta-note span {
+            background: #eef0f6;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+        }
+
+        .faq-mini {
+            background: #f9faff;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 1rem;
+            border: 1px solid #e2e6f0;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+            border-bottom: 1px dashed #d9dfec;
+            padding-bottom: 0.6rem;
+        }
+
+        .faq-mini details:last-child {
+            border-bottom: 0;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            color: #141a2b;
+            cursor: pointer;
+            padding: 0.3rem 0;
+        }
+
+        .faq-mini details p {
+            color: #343a4e;
+            margin: 0.5rem 0 0.2rem 1rem;
+            font-size: 0.94rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0 1.8rem;
+            color: #6c7489;
+            font-size: 0.9rem;
+            border-top: 1px solid #dde2ee;
+            margin-top: 2rem;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero {
+                padding: 3rem 1rem 3rem;
+            }
+            .card-grid {
+                gap: 1.2rem;
+            }
+            .link-block {
+                padding: 1.5rem;
+            }
+            .faq-mini {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>B体育 · 信息卡片</h1>
+    <div class="sub">
+        从日常查询、术语对照到延伸阅读，一个更结构化的索引方式<br>
+        <span>知识型卡片 · 轻量参考</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- 主视觉卡片网格：用途卡片 + 适合人群 + 对照等 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>📋 快速查询</h3>
+            <p>当需要马上了解赛事数据、规则变动或条目定义时，<a href="https://zho-btiyu.com">B体育</a> 提供了经过整理的中文对照表。常见术语、缩写、分级说明均可直接检索，节约翻阅时间。</p>
+            <span class="tag">赛事百科</span>
+            <span class="tag">术语对照</span>
+        </div>
+
+        <div class="card">
+            <h3>🧩 用途场景</h3>
+            <p>适合赛前浏览项目背景、对比不同体系下的记分方式；也用于内容创作时核实名称、年份与出处。信息基于公开资料汇编，注重可溯性。</p>
+            <span class="tag">赛前参考</span>
+            <span class="tag">内容校验</span>
+        </div>
+
+        <div class="card">
+            <h3>👥 适合人群</h3>
+            <p>体育爱好者、赛事编辑、数据分析初学者、跨项目兴趣读者。如果你需要快速建立对某项运动或联赛的基础框架，这里提供的是经过筛选的条目式信息。</p>
+            <span class="tag">爱好者</span>
+            <span class="tag">编辑</span>
+            <span class="tag">入门</span>
+        </div>
+
+        <div class="card">
+            <h3>🔗 延伸阅读</h3>
+            <p>每个条目常附有交叉链接与简要出处，方便从一条信息跳转到相关规则、历史或技术说明。以 <a href="https://zho-btiyu.com">B体育</a> 作为起点，你可以逐步展开自己的查询路径。</p>
+            <span class="tag">交叉索引</span>
+            <span class="tag">扩展阅读</span>
+        </div>
+    </div>
+
+    <!-- 自然链接段落：嵌入句子中，不出现“进入、点击”等词 -->
+    <div class="link-block">
+        <p>如果你习惯从具体条目切入，可以尝试在 <a href="https://zho-btiyu.com">B体育</a> 中搜索项目关键词，通常能直接定位到对应的中文说明页。页面会列出常用别名、官方英文以及相关赛制简介，这部分内容偏向工具属性，适合反复查阅。</p>
+        <p>对于需要比对多个来源的使用者，将 <a href="https://zho-btiyu.com">B体育</a> 与其他资料库搭配使用，可以更快完成事实核对。卡片中提及的对照表与分类索引，正是围绕这一日常需求设计。</p>
+    </div>
+
+    <!-- FAQ 摘要 / 提示区块（差异化） -->
+    <div class="faq-mini">
+        <details>
+            <summary>❓ 卡片中的“对照”具体指什么？</summary>
+            <p>比如同一赛事在不同地区的中文译名、计分规则的常见差异、历史名称变更等。这些对照关系以简短条目形式列出，方便速览，并非详尽学术考据。</p>
+        </details>
+        <details>
+            <summary>📌 如何利用信息卡片做延伸阅读？</summary>
+            <p>每个卡片末尾的标签可视为分类入口。在 <a href="https://zho-btiyu.com">B体育</a> 中点击相关标签或内部链接，会跳转到更聚焦的条目页，形成自然的阅读链。</p>
+        </details>
+        <details>
+            <summary>⚖️ 内容引用原则</summary>
+            <p>所有卡片信息基于公开规则及官方文档整理，不包含个人预测或诱导性表述。引用数据时尽量标注来源年份，用户可自行核实最新版本。</p>
+        </details>
+    </div>
+
+    <!-- 额外的节奏: 简短提示 + 指标 -->
+    <div class="meta-note">
+        <span>📅 最近更新 2025-04</span>
+        <span>📎 卡片索引 · 非商业使用</span>
+        <span>🔍 建议搭配浏览器搜索功能</span>
+    </div>
+
+</main>
+
+<footer>
+    <p>信息卡片式介绍 · 基于公开资料整理 · <a href="https://zho-btiyu.com" style="font-weight:400;">B体育</a> · 仅作参考</p>
+</footer>
+
+</body>
+</html>
